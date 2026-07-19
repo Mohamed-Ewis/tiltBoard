@@ -1,0 +1,16 @@
+export const colors = {
+  brand: '#0E7490',
+  brandDark: '#134E4A',
+  brandCard: '#0F766E',
+  ink: '#0F172A',
+  yellow: '#F1C40F',
+  orange: '#F39C12',
+  orangeRing: '#D35400',
+  green: '#2ECC71',
+  red: '#E74C3C',
+  board: '#1ABC9C',
+  winBg: '#14532D',
+  loseBg: '#7F1D1D',
+  playerRim: '#2C3E50',
+  white: '#FFFFFF',
+};

@@ -1,0 +1,10 @@
+export const PLAYER_RADIUS = 22;
+export const COIN_RADIUS = 14;
+export const FRICTION = 3.2;
+export const MAX_SPEED = 520;
+export const EDGE_WARN = 56;
+export const EDGE_EPS = 1.5;
+export const EDGE_PENALTY = 0.15;
+export const EDGE_COOLDOWN = 0.55;
+export const DEBUG_ACCEL = 380;
+export const EDGE_BAND = 18;

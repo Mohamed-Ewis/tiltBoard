@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Tilt Board",
+    "slug": "tilt-board",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0E7490"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tiltboard.app",
+      "infoPlist": {
+        "NSMotionUsageDescription": "Tilt Board needs motion sensors to move the player by tilting the device."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0E7490"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.tiltboard.app",
+      "permissions": ["android.permission.HIGH_SAMPLING_RATE_SENSORS"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
