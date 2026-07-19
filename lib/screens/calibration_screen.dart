@@ -8,7 +8,12 @@ import 'game_screen.dart';
 
 /// Hold the phone comfortably, then tap Start to lock the zero-point.
 class CalibrationScreen extends StatefulWidget {
-  const CalibrationScreen({super.key});
+  const CalibrationScreen({
+    super.key,
+    this.levelNumber = 1,
+  });
+
+  final int levelNumber;
 
   @override
   State<CalibrationScreen> createState() => _CalibrationScreenState();
@@ -55,6 +60,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         builder: (_) => GameScreen(
           tiltService: _tilt,
           baseline: baseline,
+          levelNumber: widget.levelNumber,
         ),
       ),
     );
@@ -99,7 +105,9 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
                     Icon(Icons.phonelink_setup, size: 64, color: _accent),
                     const SizedBox(height: 16),
                     Text(
-                      'امسك الموبايل بوضعك المريح للعب، ثم اضغط ابدأ.\nسنثبّت هذه الوضعية كنقطة صفر.',
+                      'المرحلة ${widget.levelNumber}\n'
+                      'امسك الموبايل بوضعك المريح للعب، ثم اضغط ابدأ.\n'
+                      'سنثبّت هذه الوضعية كنقطة صفر.',
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             color: Colors.white,
