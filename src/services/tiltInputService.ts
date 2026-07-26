@@ -2,13 +2,18 @@ import { Accelerometer, AccelerometerMeasurement } from 'expo-sensors';
 
 import { TiltBaseline, TiltBaselineZero } from '../models/tiltBaseline';
 
-const DEADZONE = 0.35;
-const SENSITIVITY = 420;
-const UPDATE_MS = 20;
+const DEADZONE = 0.2;
+const SENSITIVITY = 920;
+const UPDATE_MS = 16;
 
 type Listener = (tiltX: number, tiltY: number) => void;
 type RawListener = (m: AccelerometerMeasurement) => void;
 
+/**
+ * Landscape tilt mapping:
+ * Phone held landscape — relative to calibrated baseline,
+ * lateral tilt → X, forward/back tilt → Y.
+ */
 export class TiltInputService {
   baseline: TiltBaseline = { ...TiltBaselineZero };
   tiltX = 0;
@@ -64,8 +69,10 @@ export class TiltInputService {
   }
 
   private apply(e: AccelerometerMeasurement) {
-    let dx = e.x - this.baseline.x;
-    let dy = -(e.y - this.baseline.y);
+    // Landscape: map device axes relative to calibration zero-point.
+    // Invert lateral axis so tilt-right → move right on screen.
+    let dx = -(e.y - this.baseline.y);
+    let dy = -(e.x - this.baseline.x);
     if (Math.abs(dx) < DEADZONE) dx = 0;
     if (Math.abs(dy) < DEADZONE) dy = 0;
     this.tiltX = dx * SENSITIVITY;

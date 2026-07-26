@@ -1,27 +1,46 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Share, StyleSheet, Text, View } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { PrimaryButton } from '../components/PrimaryButton';
-import { gameOverHint, gameOverTitle } from '../models/gameOverReason';
+import { ScreenBackdrop } from '../components/ScreenBackdrop';
+import { useLanguage } from '../i18n/LanguageContext';
+import { formatShareMessage } from '../i18n/translations';
 import { RootStackParamList } from '../navigation/types';
 import { colors } from '../theme/colors';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GameOver'>;
 
 export function GameOverScreen({ navigation, route }: Props) {
-  const { levelNumber, reason } = route.params;
+  const { text, lang, rtl } = useLanguage();
+  const { levelNumber, reason, coinsCollected } = route.params;
+
+  const title = reason === 'energy' ? text.outOfEnergy : text.outOfTime;
+  const hint = reason === 'energy' ? text.energyHint : text.timeHint;
+
+  const onShare = async () => {
+    await Share.share({ message: formatShareMessage(lang, coinsCollected) });
+  };
 
   return (
     <View style={styles.root}>
-      <Text style={styles.title}>{gameOverTitle(reason)}</Text>
-      <Text style={styles.sub}>{gameOverHint(reason)}</Text>
-      <Text style={styles.level}>المستوى {levelNumber}</Text>
-      <PrimaryButton
-        title="إعادة المحاولة"
-        onPress={() => navigation.replace('Calibration', { levelNumber })}
-      />
-      <PrimaryButton title="القائمة" onPress={() => navigation.popToTop()} variant="ghost" />
+      <ScreenBackdrop accent={colors.danger} />
+      <View style={styles.card}>
+        <Text style={[styles.title, rtl && styles.rtl]}>{text.gameOver}</Text>
+        <Text style={[styles.sub, rtl && styles.rtl]}>{title}</Text>
+        <Text style={[styles.hint, rtl && styles.rtl]}>{hint}</Text>
+        <View style={styles.metaChip}>
+          <Text style={styles.meta}>
+            {text.level} {levelNumber} · {text.score}: {coinsCollected}
+          </Text>
+        </View>
+        <PrimaryButton
+          title={text.retry}
+          onPress={() => navigation.replace('Calibration', { levelNumber })}
+        />
+        <PrimaryButton title={text.shareScore} variant="accent" onPress={() => void onShare()} />
+        <PrimaryButton title={text.menu} onPress={() => navigation.popToTop()} variant="ghost" />
+      </View>
     </View>
   );
 }
@@ -32,21 +51,46 @@ const styles = StyleSheet.create({
     backgroundColor: colors.loseBg,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 14,
     padding: 24,
+  },
+  card: {
+    width: '100%',
+    maxWidth: 420,
+    backgroundColor: 'rgba(59,10,20,0.9)',
+    borderRadius: 20,
+    borderWidth: 2,
+    borderColor: colors.danger,
+    padding: 22,
+    gap: 10,
+    alignItems: 'center',
   },
   title: {
     color: colors.white,
-    fontSize: 34,
+    fontSize: 32,
     fontWeight: '900',
-  },
-  sub: {
-    color: 'rgba(255,255,255,0.9)',
-    fontSize: 16,
     textAlign: 'center',
   },
-  level: {
-    color: 'rgba(255,255,255,0.7)',
-    marginBottom: 8,
+  sub: {
+    color: colors.dangerGlow,
+    fontSize: 18,
+    fontWeight: '800',
+    textAlign: 'center',
+  },
+  hint: {
+    color: colors.muted,
+    fontSize: 14,
+    textAlign: 'center',
+  },
+  rtl: { writingDirection: 'rtl' },
+  metaChip: {
+    backgroundColor: 'rgba(255,255,255,0.06)',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    marginBottom: 4,
+  },
+  meta: {
+    color: 'rgba(255,255,255,0.75)',
+    fontWeight: '700',
   },
 });

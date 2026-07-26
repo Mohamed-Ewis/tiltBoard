@@ -1,31 +1,32 @@
 {
   "expo": {
-    "name": "Tilt Board",
-    "slug": "tilt-board",
+    "name": "Nano's Quest",
+    "slug": "nanos-quest",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "landscape",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0E7490"
+      "backgroundColor": "#050816"
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.tiltboard.app",
+      "bundleIdentifier": "com.nanosquest.app",
       "infoPlist": {
-        "NSMotionUsageDescription": "Tilt Board needs motion sensors to move the player by tilting the device."
-      }
+        "NSMotionUsageDescription": "Nano's Quest needs motion sensors so you can tilt the device to move Nano."
+      },
+      "requireFullScreen": true
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0E7490"
+        "backgroundColor": "#050816"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.tiltboard.app",
+      "package": "com.nanosquest.app",
       "permissions": ["android.permission.HIGH_SAMPLING_RATE_SENSORS"]
     },
     "web": {

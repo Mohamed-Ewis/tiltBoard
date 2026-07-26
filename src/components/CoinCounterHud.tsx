@@ -7,16 +7,23 @@ type Props = {
   levelNumber: number;
   collected: number;
   required: number;
+  levelLabel?: string;
 };
 
-export function CoinCounterHud({ levelNumber, collected, required }: Props) {
+export function CoinCounterHud({ levelNumber, collected, required, levelLabel }: Props) {
   const done = collected >= required;
   return (
-    <View style={[styles.chip, { borderColor: done ? colors.green : colors.orange }]}>
-      <Text style={styles.level}>م{levelNumber}</Text>
-      <View style={styles.dot} />
+    <View style={[styles.chip, { borderColor: done ? colors.green : colors.gold }]}>
+      <View style={styles.levelBadge}>
+        <Text style={styles.level}>
+          {levelLabel ?? 'Lv'} {levelNumber}
+        </Text>
+      </View>
+      <View style={styles.coinIcon}>
+        <Text style={styles.coinGlyph}>◆</Text>
+      </View>
       <Text style={[styles.count, done && { color: colors.green }]}>
-        {collected} / {required}
+        {collected}/{required}
       </Text>
     </View>
   );
@@ -27,27 +34,39 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'rgba(15,23,42,0.55)',
-    borderWidth: 2,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    backgroundColor: 'rgba(5,8,22,0.82)',
+    borderWidth: 1.5,
+    borderRadius: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+  },
+  levelBadge: {
+    backgroundColor: 'rgba(34,211,238,0.18)',
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
   },
   level: {
-    color: colors.white,
-    fontWeight: '800',
-    fontSize: 15,
+    color: colors.cyanGlow,
+    fontWeight: '900',
+    fontSize: 12,
   },
-  dot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: colors.orange,
+  coinIcon: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: '#F59E0B',
   },
+  coinGlyph: { color: '#92400E', fontSize: 9, fontWeight: '900' },
   count: {
     color: colors.white,
-    fontWeight: '700',
-    fontSize: 15,
+    fontWeight: '800',
+    fontSize: 14,
     fontVariant: ['tabular-nums'],
+    paddingRight: 4,
   },
 });
