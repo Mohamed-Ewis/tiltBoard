@@ -3,29 +3,35 @@ export type LevelData = {
   coinsRequired: number;
   coinsOnBoard: number;
   timerSeconds: number;
-  hasObstacles: boolean;
+  enemyCount: number;
+  speedMultiplier: number;
+  enemySpeed: number;
 };
 
-const LEVELS: LevelData[] = [
-  { number: 1, coinsRequired: 5, coinsOnBoard: 8, timerSeconds: 30, hasObstacles: false },
-  { number: 2, coinsRequired: 8, coinsOnBoard: 12, timerSeconds: 28, hasObstacles: false },
-  { number: 3, coinsRequired: 12, coinsOnBoard: 16, timerSeconds: 26, hasObstacles: false },
-  { number: 4, coinsRequired: 14, coinsOnBoard: 18, timerSeconds: 24, hasObstacles: true },
-  { number: 5, coinsRequired: 16, coinsOnBoard: 20, timerSeconds: 22, hasObstacles: true },
-  { number: 6, coinsRequired: 18, coinsOnBoard: 22, timerSeconds: 20, hasObstacles: true },
-  { number: 7, coinsRequired: 20, coinsOnBoard: 24, timerSeconds: 18, hasObstacles: true },
-  { number: 8, coinsRequired: 22, coinsOnBoard: 26, timerSeconds: 16, hasObstacles: true },
-  { number: 9, coinsRequired: 24, coinsOnBoard: 28, timerSeconds: 14, hasObstacles: true },
-  { number: 10, coinsRequired: 28, coinsOnBoard: 32, timerSeconds: 12, hasObstacles: true },
-];
+function buildLevel(n: number): LevelData {
+  const timerShrink = Math.min(40, (n - 1) * 8);
+  const enemies = Math.min(8, Math.floor((n - 1) / 1) + (n >= 2 ? 1 : 0));
+  return {
+    number: n,
+    coinsRequired: 100,
+    coinsOnBoard: 100,
+    timerSeconds: Math.max(60, 120 - timerShrink),
+    enemyCount: n === 1 ? 1 : enemies,
+    speedMultiplier: 1 + (n - 1) * 0.08,
+    enemySpeed: 70 + (n - 1) * 18,
+  };
+}
+
+const PRESET_COUNT = 12;
+const LEVELS: LevelData[] = Array.from({ length: PRESET_COUNT }, (_, i) => buildLevel(i + 1));
 
 export const LevelCatalog = {
-  count: LEVELS.length,
+  count: PRESET_COUNT,
   byNumber(n: number): LevelData {
-    const i = Math.max(0, Math.min(LEVELS.length - 1, n - 1));
-    return LEVELS[i];
+    if (n <= PRESET_COUNT) return LEVELS[Math.max(0, n - 1)];
+    return buildLevel(n);
   },
-  hasNext(n: number): boolean {
-    return n < LEVELS.length;
+  hasNext(_n: number): boolean {
+    return true; // endless progressive stages
   },
 };
